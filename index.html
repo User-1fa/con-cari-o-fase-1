@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramo brillante</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at center,
+    #182838 0%,
+    #090d14 100%);
+
+    font-family:Arial, sans-serif;
+}
+
+/* =========================
+   CONTENEDOR GENERAL
+========================= */
+
+.escena{
+    position:relative;
+    width:100%;
+    height:100%;
+}
+
+/* =========================
+   RAMO
+========================= */
+
+.ramo{
+    position:absolute;
+    left:120px;
+    bottom:0;
+
+    width:400px;
+    height:600px;
+}
+
+/* =========================
+   PLANTAS
+========================= */
+
+.planta{
+    position:absolute;
+    bottom:50px;
+
+    transform-origin:bottom center;
+
+    animation:brisa 4s ease-in-out infinite;
+}
+
+/* PLANTA GRANDE */
+.planta1{
+    left:120px;
+    transform:scale(1.2);
+}
+
+/* PLANTA MEDIANA */
+.planta2{
+    left:40px;
+    bottom:20px;
+
+    transform:scale(0.9);
+
+    animation-delay:1s;
+}
+
+/* PLANTA PEQUEÑA */
+.planta3{
+    left:220px;
+    bottom:10px;
+
+    transform:scale(0.75);
+
+    animation-delay:2s;
+}
+
+/* =========================
+   TALLO
+========================= */
+
+.tallo{
+    width:8px;
+    height:250px;
+
+    background:#9ff7f5;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 0 10px #9ff7f5,
+    0 0 20px #9ff7f5,
+    0 0 40px #9ff7f5;
+}
+
+/* =========================
+   HOJAS
+========================= */
+
+.hoja{
+    position:absolute;
+
+    width:50px;
+    height:25px;
+
+    background:rgba(160,255,240,0.5);
+
+    border-radius:50% 0 50% 0;
+
+    box-shadow:
+    0 0 15px rgba(160,255,240,0.5);
+}
+
+/* IZQUIERDA */
+.h1{
+    left:-40px;
+    top:70px;
+
+    transform:rotate(35deg);
+}
+
+/* DERECHA */
+.h2{
+    right:-40px;
+    top:120px;
+
+    transform:rotate(-120deg);
+}
+
+/* EXTRA */
+.h3{
+    left:-35px;
+    top:180px;
+
+    transform:rotate(15deg);
+}
+
+/* =========================
+   FLOR
+========================= */
+
+.flor{
+    position:absolute;
+
+    top:-40px;
+    left:-30px;
+
+    width:70px;
+    height:70px;
+}
+
+/* =========================
+   PETALOS
+========================= */
+
+.petalo{
+    position:absolute;
+
+    width:35px;
+    height:35px;
+
+    background:rgba(220,255,245,0.9);
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 10px rgba(220,255,245,0.9),
+    0 0 20px rgba(220,255,245,0.8);
+}
+
+.petalo:nth-child(1){
+    top:0;
+    left:18px;
+}
+
+.petalo:nth-child(2){
+    top:18px;
+    left:0;
+}
+
+.petalo:nth-child(3){
+    top:18px;
+    right:0;
+}
+
+.petalo:nth-child(4){
+    bottom:0;
+    left:18px;
+}
+
+/* =========================
+   CENTRO FLOR
+========================= */
+
+.centro{
+    position:absolute;
+
+    width:16px;
+    height:16px;
+
+    background:#ffe66d;
+
+    border-radius:50%;
+
+    top:27px;
+    left:27px;
+
+    box-shadow:
+    0 0 10px #ffe66d,
+    0 0 20px #ffe66d,
+    0 0 40px #ffe66d;
+}
+
+/* =========================
+   PASTO
+========================= */
+
+.pasto{
+    position:absolute;
+    bottom:0;
+
+    width:7px;
+    background:#7dff67;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 0 10px #7dff67;
+}
+
+.p1{
+    left:40px;
+    height:170px;
+    transform:rotate(-8deg);
+}
+
+.p2{
+    left:90px;
+    height:120px;
+    transform:rotate(20deg);
+}
+
+.p3{
+    left:300px;
+    height:150px;
+    transform:rotate(12deg);
+}
+
+.p4{
+    left:350px;
+    height:100px;
+    transform:rotate(-15deg);
+}
+
+/* =========================
+   PARTICULAS
+========================= */
+
+.particula{
+    position:absolute;
+
+    width:5px;
+    height:5px;
+
+    background:#b8ffff;
+
+    border-radius:50%;
+
+    box-shadow:0 0 10px #b8ffff;
+
+    animation:flotar 4s infinite ease-in-out;
+}
+
+.pa1{
+    left:200px;
+    top:100px;
+}
+
+.pa2{
+    left:260px;
+    top:180px;
+
+    animation-delay:1s;
+}
+
+.pa3{
+    left:170px;
+    top:250px;
+
+    animation-delay:2s;
+}
+
+.pa4{
+    left:320px;
+    top:120px;
+
+    animation-delay:3s;
+}
+
+/* =========================
+   CUADRO DE TEXTO
+========================= */
+
+.texto{
+    position:absolute;
+
+    right:80px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:420px;
+    height:420px;
+
+    border:2px solid rgba(150,255,255,0.5);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 0 15px rgba(150,255,255,0.3);
+
+    background:rgba(255,255,255,0.03);
+
+    backdrop-filter:blur(3px);
+
+    color:white;
+
+    padding:30px;
+
+    box-sizing:border-box;
+}
+
+/* TITULO */
+.texto h1{
+    color:#b8ffff;
+
+    text-shadow:
+    0 0 10px #b8ffff;
+
+    font-size:35px;
+}
+
+/* PARRAFO */
+.texto p{
+    line-height:1.7;
+    font-size:18px;
+}
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+@keyframes brisa{
+
+    0%{
+        rotate:-3deg;
+    }
+
+    50%{
+        rotate:4deg;
+    }
+
+    100%{
+        rotate:-3deg;
+    }
+}
+
+@keyframes flotar{
+
+    0%{
+        transform:translateY(0px);
+        opacity:0;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-40px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="escena">
+
+    <!-- RAMO -->
+    <div class="ramo">
+
+        <!-- PASTO -->
+        <div class="pasto p1"></div>
+        <div class="pasto p2"></div>
+        <div class="pasto p3"></div>
+        <div class="pasto p4"></div>
+
+        <!-- FLOR GRANDE -->
+        <div class="planta planta1">
+
+            <div class="flor">
+                <div class="petalo"></div>
+                <div class="petalo"></div>
+                <div class="petalo"></div>
+                <div class="petalo"></div>
+                <div class="centro"></div>
+            </div>
+
+            <div class="hoja h1"></div>
+            <div class="hoja h2"></div>
+            <div class="hoja h3"></div>
+
+            <div class="tallo"></div>
+        </div>
+
+        <!-- FLOR MEDIANA -->
+        <div class="planta planta2">
+
+            <div class="flor">
+                <div class="petalo"></div>
+                <div class="petalo"></div>
+                <div class="petalo"></div>
+                <div class="petalo"></div>
+                <div class="centro"></div>
+            </div>
+
+            <div class="hoja h1"></div>
+            <div class="hoja h2"></div>
+
+            <div class="tallo"></div>
+        </div>
+
+        <!-- FLOR PEQUEÑA -->
+        <div class="planta planta3">
+			<!-- FLOR EXTRA 1 -->
+<div class="planta planta4">
+
+    <div class="flor">
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="centro"></div>
+    </div>
+
+    <div class="hoja h1"></div>
+    <div class="hoja h2"></div>
+
+    <div class="tallo"></div>
+</div>
+
+<!-- FLOR EXTRA 2 -->
+<div class="planta planta5">
+
+    <div class="flor">
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="centro"></div>
+    </div>
+
+    <div class="hoja h1"></div>
+    <div class="hoja h2"></div>
+
+    <div class="tallo"></div>
+</div>
+
+            <div class="flor">
+                <div class="petalo"></div>
+                <div class="petalo"></div>
+                <div class="petalo"></div>
+                <div class="petalo"></div>
+                <div class="centro"></div>
+            </div>
+
+            <div class="hoja h1"></div>
+            <div class="hoja h2"></div>
+
+            <div class="tallo"></div>
+        </div>
+
+        <!-- PARTICULAS -->
+        <div class="particula pa1"></div>
+        <div class="particula pa2"></div>
+        <div class="particula pa3"></div>
+        <div class="particula pa4"></div>
+
+    </div>
+
+    <!-- CUADRO TEXTO -->
+    <div class="texto">
+
+        <h1>HI ESTA ES LA PRIMER PARTE&nbsp; &nbsp;&nbsp;</h1>
+
+        <p>
+        poco a poco voy voy a ir mejorando pero por ahora queiro regalar estas puequeñas flores&nbsp; gracias por tu amistad&nbsp; </p>
+
+  </div>
+
+</div>
+
+</body>
+</html>
